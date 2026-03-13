@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Grade Report</title>
+
+<style>
+
+body{
+   font-family: Arial;
+   background:#f2f2f2;
+   text-align:center;
+}
+
+h1{
+   margin-top:50px;
+}
+
+.container{
+   background:#E0A0A0;
+   width:100%;
+   margin:auto;
+   padding:20px;
+   border-radius:15px;
+   color:white;
+}
+
+.form-grid{
+   display:grid;
+   grid-template-columns:1fr 1fr;
+   gap:10px;
+   margin-bottom:5px;
+}
+
+input{
+   padding:10px;
+   border:none;
+   border-radius:50px;
+}
+
+button{
+   padding:10px 20px;
+   border:none;
+   background:#380707EDwhite;
+   cursor:pointer;
+   font-weight:bold;
+}
+
+table{
+   width:70%;
+   margin-top:10px;
+   border-collapse:collapse;
+}
+
+th, td{
+   padding:10px;
+   border:1px solid #380707ED;
+   background:#BDCAE6;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>STUDENT GRADE REPORT</h1>
+<h2>PASSI CITY COLLEGE</h2>
+
+<div class="container">
+
+<div class="form-grid">
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="number" id="ias" placeholder="IAS 302">
+
+<input type="number" id="sa" placeholder="SA 301">
+<input type="number" id="elec3" placeholder="IT ELEC 3">
+
+<input type="number" id="elec4" placeholder="IT ELEC 4">
+<input type="number" id="cap" placeholder="Cap 301">
+
+</div>
+
+<button onclick="saveStudent()">Save Student</button>
+
+<table id="table">
+
+<tr>
+<th>Student Name</th>
+<th>CAP 302</th>
+<th>SA 301</th>
+<th>IT ELEC 3</th>
+<th>IT ELEC 4</th>
+<th>SIA 301</th>
+<th>Average</th>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function saveStudent(){
+
+let name = document.getElementById("name").value;
+let ias = Number(document.getElementById("ias").value);
+let sa = Number(document.getElementById("sa").value);
+let elec3 = Number(document.getElementById("elec3").value);
+let elec4 = Number(document.getElementById("elec4").value);
+let cap = Number(document.getElementById("cap").value);
+
+let avg = (ias + sa + elec3 + elec4 + cap) / 5;
+
+let table = document.getElementById("table");
+
+let row = table.insertRow();
+
+row.insertCell(0).innerHTML = name;
+row.insertCell(1).innerHTML = cap;
+row.insertCell(2).innerHTML = sa;
+row.insertCell(3).innerHTML = elec3;
+row.insertCell(4).innerHTML = elec4;
+row.insertCell(5).innerHTML = sia;
+row.insertCell(6).innerHTML = avg.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
